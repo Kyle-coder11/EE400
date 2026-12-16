@@ -18,34 +18,34 @@ def save(f,n): f.savefig(f'{OUT}/{n}.png',dpi=400,bbox_inches='tight',pad_inches
 # ---------- Fig 1 workflow ----------
 fig=plt.figure(figsize=(3.5,4.0)); ax=fig.add_axes([0,0,1,1]); W,H=3.5,4.0
 ax.set_xlim(0,W); ax.set_ylim(0,H); ax.axis('off')
-def box(x,y,w,h,txt,fs=8.6,lw=0.7,fc='white'):
+def box(x,y,w,h,txt,fs=9.5,lw=0.7,fc='white'):
     ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle='round,pad=0,rounding_size=0.04',fc=fc,ec=K,lw=lw))
     ax.text(x+w/2,y+h/2,txt,ha='center',va='center',fontsize=fs,linespacing=1.08)
 def arr(x0,y0,x1,y1): ax.add_patch(FancyArrowPatch((x0,y0),(x1,y1),arrowstyle='-|>',mutation_scale=7,color=K,lw=0.7,shrinkA=0,shrinkB=0))
 X0,X1=0.36,3.46; CW=X1-X0; CX=X0+CW/2
 for name,y0,y1,fc in [('1. Prepare',2.98,4.0,'#ececec'),('2. Explore',1.86,2.98,'#ffffff'),('3. Classify',0.86,1.86,'#ececec'),('4. Synthesize',0.0,0.86,'#ffffff')]:
     ax.add_patch(plt.Rectangle((0,y0),W,y1-y0,fc=fc,ec='none'))
-    ax.text(0.15,(y0+y1)/2,name,rotation=90,ha='center',va='center',fontsize=9,weight='bold')
-box(X0,3.66,CW,0.28,'Billboard Year-End Hot 100 lyrics, 2000–2024 (2,500 slots)')
+    ax.text(0.15,(y0+y1)/2,name,rotation=90,ha='center',va='center',fontsize=9.5,weight='bold')
+box(X0,3.66,CW,0.28,'Billboard Year-End Hot 100 lyrics, 2000–2024')
 arr(CX,3.66,CX,3.58)
 box(X0,3.30,CW,0.28,'Clean; split 2,221 songs into 14,149 stanzas')
 hw=(CW-0.12)/2
 arr(X0+hw/2,3.30,X0+hw/2,3.22); arr(X1-hw/2,3.30,X1-hw/2,3.22)
-box(X0,3.04,hw,0.18,'Words: stop list, TF-IDF',fs=8.4,fc='#ececec')
-box(X1-hw,3.04,hw,0.18,'Raw text: embeddings',fs=8.4,fc='#ececec')
+box(X0,3.04,hw,0.18,'Words: stop list, TF-IDF',fs=9.3,fc='#ececec')
+box(X1-hw,3.04,hw,0.18,'Raw text: embeddings',fs=9.3,fc='#ececec')
 bw=(CW-3*0.08)/4
 mods=['k-means\n(LSA)','LDA\n(songs)','NMF and\nLSA','BERTopic\n(Qwen3)']
 for i,m in enumerate(mods):
-    x=X0+i*(bw+0.08); box(x,2.50,bw,0.38,m,fs=8.4)
+    x=X0+i*(bw+0.08); box(x,2.50,bw,0.38,m,fs=9.3)
     src=X0+hw/2 if i<3 else X1-hw/2
     ax.add_patch(FancyArrowPatch((src,3.04),(x+bw/2,2.88),arrowstyle='-|>',mutation_scale=6,color=K,lw=0.6,shrinkA=0,shrinkB=0))
     arr(x+bw/2,2.50,x+bw/2,2.38)
-box(X0,1.96,CW,0.42,'Choose k: internal metric, C$_v$ coherence,\ndiversity, and reading topics and stanzas')
+box(X0,1.96,CW,0.42,'Choose k: internal metric, coherence,\ndiversity, and reading topics and stanzas')
 arr(CX,1.96,CX,1.76)
 box(X0,1.42,CW,0.34,'Codebook: 6 themes + Other, with topic words')
 arr(CX,1.42,CX,1.34)
-box(X0,0.94,1.47,0.40,'Zero-shot NLI or\nembedding similarity',fs=8.4)
-box(X1-1.47,0.94,1.47,0.40,'150 hand labels: 30 pilot,\n120 held-out test',fs=8.4)
+box(X0,0.94,1.47,0.40,'Zero-shot NLI or\nembedding similarity',fs=9.3)
+box(X1-1.47,0.94,1.47,0.40,'150 hand labels: 30 pilot,\n120 held-out test',fs=9.3)
 arr(X0+1.47,1.14,X1-1.47,1.14)
 arr(CX,0.94,CX,0.80)
 box(X0,0.46,CW,0.34,'Compare models; F1, kappa, false positives')
